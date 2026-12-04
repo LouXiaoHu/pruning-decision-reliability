@@ -1,0 +1,15 @@
+name: pruning-decision-reliability
+channels:
+  - defaults
+dependencies:
+  - python=3.12.7
+  - pip
+  - git
+  - pip:
+      - numpy==1.26.4
+      - pandas==2.2.2
+      - matplotlib==3.9.2
+      - tqdm==4.67.1
+      - Pillow==10.4.0
+      - ipykernel==6.29.5
+      - jupyter==1.0.0

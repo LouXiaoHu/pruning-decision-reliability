@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite the versioned release. Confirm contributor metadata before publication."
+title: "Reliability of Image Classifiers under Global Magnitude Pruning: Architecture-Dependent Degradation and Recovery"
+type: software
+version: "1.0.0"
+authors:
+  - family-names: Lou
+    given-names: Hu
+  - family-names: Zhang
+    given-names: Jia-Rui
+  - family-names: Zhang
+    given-names: Dong-Xiao
+  - family-names: Zhang
+    given-names: Jun-Jie
+  - family-names: Gao
+    given-names: Yin-Jun

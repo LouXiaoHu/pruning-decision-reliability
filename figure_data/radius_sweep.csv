@@ -1,0 +1,37 @@
+dataset,arch,protocol,radius,apgd_mean,apgd_sd
+CIFAR-10,ResNet-18,No recovery,1,10.94,1.66
+CIFAR-10,ResNet-18,No recovery,2,7.11,4.1
+CIFAR-10,ResNet-18,No recovery,4,2.98,4.48
+CIFAR-10,ResNet-18,Full fine-tuning,1,31.12,2.3
+CIFAR-10,ResNet-18,Full fine-tuning,2,2.07,0.54
+CIFAR-10,ResNet-18,Full fine-tuning,4,0.0,0.0
+CIFAR-10,ResNet-18,Conv/Linear-only,1,33.83,2.0
+CIFAR-10,ResNet-18,Conv/Linear-only,2,3.18,0.53
+CIFAR-10,ResNet-18,Conv/Linear-only,4,0.01,0.01
+CIFAR-10,MobileNetV2,No recovery,1,9.68,0.94
+CIFAR-10,MobileNetV2,No recovery,2,0.06,0.06
+CIFAR-10,MobileNetV2,No recovery,4,0.0,0.0
+CIFAR-10,MobileNetV2,Full fine-tuning,1,10.34,1.06
+CIFAR-10,MobileNetV2,Full fine-tuning,2,0.06,0.06
+CIFAR-10,MobileNetV2,Full fine-tuning,4,0.0,0.0
+CIFAR-10,MobileNetV2,Conv/Linear-only,1,10.66,0.94
+CIFAR-10,MobileNetV2,Conv/Linear-only,2,0.07,0.06
+CIFAR-10,MobileNetV2,Conv/Linear-only,4,0.0,0.0
+CIFAR-100,ResNet-18,No recovery,1,1.55,0.41
+CIFAR-100,ResNet-18,No recovery,2,0.37,0.29
+CIFAR-100,ResNet-18,No recovery,4,0.02,0.03
+CIFAR-100,ResNet-18,Full fine-tuning,1,9.09,0.17
+CIFAR-100,ResNet-18,Full fine-tuning,2,0.6,0.02
+CIFAR-100,ResNet-18,Full fine-tuning,4,0.01,0.0
+CIFAR-100,ResNet-18,Conv/Linear-only,1,12.75,0.06
+CIFAR-100,ResNet-18,Conv/Linear-only,2,1.23,0.06
+CIFAR-100,ResNet-18,Conv/Linear-only,4,0.03,0.02
+CIFAR-100,MobileNetV2,No recovery,1,1.08,0.25
+CIFAR-100,MobileNetV2,No recovery,2,0.04,0.01
+CIFAR-100,MobileNetV2,No recovery,4,0.02,0.02
+CIFAR-100,MobileNetV2,Full fine-tuning,1,2.82,0.17
+CIFAR-100,MobileNetV2,Full fine-tuning,2,0.08,0.01
+CIFAR-100,MobileNetV2,Full fine-tuning,4,0.0,0.0
+CIFAR-100,MobileNetV2,Conv/Linear-only,1,1.99,0.12
+CIFAR-100,MobileNetV2,Conv/Linear-only,2,0.05,0.01
+CIFAR-100,MobileNetV2,Conv/Linear-only,4,0.0,0.01

@@ -1,0 +1,3 @@
+dataset,val_split_seed,val_per_class,train_indices_hash,val_indices_hash
+CIFAR10,777,500,8fae0224de5cb342,355afbea2c77875d
+CIFAR100,777,50,1e4c3506fed1c45a,2263dd6c39e6fd93

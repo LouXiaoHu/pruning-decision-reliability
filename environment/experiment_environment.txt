@@ -1,0 +1,37 @@
+Export time: 2026-12-03T11:57:10.057696
+Python: 3.12.7 | packaged by Anaconda, Inc. | (main, Oct  4 2024, 13:27:36) [GCC 11.2.0]
+Operating system: Linux-5.4.0-216-generic-x86_64-with-glibc2.31
+torch: 2.5.1+cu121
+torchvision: 0.20.1+cu121
+numpy: 1.26.4
+pandas: 2.2.2
+scipy: 1.18.1
+matplotlib: 3.9.2
+scikit-learn: 1.5.1
+autoattack: 0.1
+tqdm: 4.67.1
+Pillow: 10.4.0
+jupyter: 1.0.0
+ipykernel: 6.29.5
+CUDA available: True
+PyTorch CUDA: 12.1
+cuDNN: 90100
+cuDNN benchmark: True
+cuDNN deterministic: False
+GPU count: 8
+GPU 0: NVIDIA H100 80GB HBM3
+GPU 0 memory (GiB): 79.1
+GPU 1: NVIDIA H100 80GB HBM3
+GPU 1 memory (GiB): 79.1
+GPU 2: NVIDIA H100 80GB HBM3
+GPU 2 memory (GiB): 79.1
+GPU 3: NVIDIA A800 80GB PCIe
+GPU 3 memory (GiB): 79.14
+GPU 4: NVIDIA A800 80GB PCIe
+GPU 4 memory (GiB): 79.14
+GPU 5: NVIDIA A800 80GB PCIe
+GPU 5 memory (GiB): 79.14
+GPU 6: NVIDIA A800 80GB PCIe
+GPU 6 memory (GiB): 79.14
+GPU 7: NVIDIA A800 80GB PCIe
+GPU 7 memory (GiB): 79.14
