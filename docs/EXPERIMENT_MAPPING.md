@@ -17,4 +17,9 @@ Original output-directory names are retained for notebook compatibility. Main fi
 | 15A v2 | `results_compression_exp15a_resnet18_fixed_epoch_decision_reliability_v2/formal` | ResNet-18 paired decision metrics; Figs. 2–5, Table 5, S8–S12 |
 | 15B v2 | `results_compression_exp15b_mobilenetv2_fixed_epoch_decision_reliability/formal` | MobileNetV2 paired decision metrics; Figs. 2–5, Table 5, S9–S12 |
 
+| 16 | `results_compression_exp16_vit_tiny_extension` | CIFAR-100 ViT-Tiny extension; dense, no-recovery and epoch-20 full fine-tuning; descriptive cross-family case study; results archive is separate |
+
 `paper_artifacts/figure_data` and `paper_artifacts/source_tables` are the final paper's plotting inputs and accompanying tables, not additional independent experiments.
+
+
+Experiment 16 uses a separate ViT-Tiny training recipe. It is not a matched BN-factorial comparison with the CNN experiments. The notebook documents its own seeds, validation-based dense-checkpoint selection and attack settings. Experiment 17 is not part of this release candidate.

@@ -1,8 +1,9 @@
 cff-version: 1.2.0
-message: "If you use this software, please cite the versioned release. Confirm contributor metadata before publication."
-title: "Reliability of Image Classifiers under Global Magnitude Pruning: Architecture-Dependent Degradation and Recovery"
+message: "If you use this software, please cite the versioned release and the associated manuscript when its publication details are available."
+title: "Pruning Decision Reliability: Research Code"
 type: software
-version: "1.0.0"
+version: "1.1.0-rc1"
+repository-code: "https://github.com/LouXiaoHu/pruning-decision-reliability"
 authors:
   - family-names: Lou
     given-names: Hu

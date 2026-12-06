@@ -1,37 +1,55 @@
-# Reliability of Image Classifiers under Global Magnitude Pruning: Architecture-Dependent Degradation and Recovery
+# Prediction Preservation and Adversarial Reliability of Pruned Image Classifiers
 
-Research code and figure reproduction — release candidate **v1.0.0**.
+Research code and figure-reproduction materials — **release candidate v1.1.0-rc1**.
 
-This study evaluates global unstructured magnitude pruning on ResNet-18 and MobileNetV2 using CIFAR-10/100. At 90% sparsity on CIFAR-100, fixed-duration recovery experiments compare four batch-normalization update regimes at epochs 5, 10, and 20 over seeds 42, 123, and 2024. Both architectures show lower clean accuracy and dense-reference agreement under conv/linear-only recovery than under full fine-tuning; the empirical APGD gain is substantial for ResNet-18 and small for MobileNetV2. Near-restored aggregate accuracy can coexist with changed predictions.
+This repository accompanies the manuscript *Prediction Preservation and Adversarial Reliability of Pruned Image Classifiers: An Architecture-Dependent Empirical Study*, prepared for submission to *Machine Vision and Applications*.
 
-[View the fixed-epoch reliability figure (PDF)](figures/Fig02_fixed_epoch_reliability.pdf)
+The study evaluates global unstructured magnitude pruning on ResNet-18 and MobileNetV2 using CIFAR-10 and CIFAR-100. The controlled CIFAR-100 recovery experiments compare four batch-normalization (BN) update regimes at 90% sparsity, matched initial learning rates, fixed recovery epochs (5, 10 and 20), and seeds 42, 123 and 2024. The analysis includes clean accuracy, empirical adversarial accuracy, prediction agreement, correctness transitions and class-wise recall. A separate ViT-Tiny experiment extends the analysis to a Transformer under its documented training recipe; it is a descriptive cross-family case study, not a controlled causal comparison of architecture families.
 
-The twelve selected research notebooks are archived with execution outputs removed. The final manuscript's plotting data are included, along with scripts for independent data checks and regeneration of the original data split. No raw CIFAR images or model weights are included in this code package.
+## Repository contents
+
+- `notebooks/`: 13 research notebooks covering the benchmark, controlled recovery, attack audits, decision-level analysis and ViT-Tiny extension.
+- `scripts/`: split-generation, result-verification and checkpoint-export utilities.
+- `figure_data/`: tabular inputs used by the manuscript figures.
+- `figures/` and `supp_figures/`: manuscript and supplementary figure PDFs.
+- `analysis/` is not required; figure regeneration is provided by `plot_final_figures.py`.
+- `docs/`: experiment mapping, reproduction instructions, data dictionary, schema and figure provenance.
+- `environment/`: recorded environment information and AutoAttack source reference.
+
+Experiment 17 (BN statistics recalibration) is not included. It was not completed and is not used as evidence in the manuscript.
 
 ## Quick start: CPU figure reproduction
 
-Unpack the code archive into a directory named `pruning-decision-reliability`, then run from that directory:
+From the repository root:
 
 ```bash
 python -m pip install -r requirements_cpu_analysis.txt
 python plot_final_figures.py
 ```
 
-This regenerates six main vector PDF figures under `figures/` and two new supplementary class heatmaps under `supp_figures/`. It does not require a GPU or downloading CIFAR.
+This regenerates six main PDF figures and two supplementary class-recall PDFs. It does not require a GPU or downloading CIFAR images. PDF bytes can vary with installed fonts and Matplotlib versions.
 
-## Independently verify released results
+## Independently verify archived results
 
-Extract the dataset ZIP into a separate directory, e.g. `../research_data`, preserving the archive directory tree. Run:
+Extract the separately archived research-data package into a directory, for example `../research_data`, preserving its directory structure. Then run:
 
 ```bash
 python scripts/verify_results.py ../research_data
 ```
 
-The verifier checks file SHA-256 values, historical source links for Exp15A/B, 108 sample-level paired summaries, class recall, fixed-epoch aggregates/contrasts, and 42 attack-mask records. It does not rerun inference or attacks.
+The verifier checks the source records and released result summaries described in `docs/REPRODUCTION.md`. It does not rerun model inference or adversarial attacks.
+
+To verify the integrity of this code release itself:
+
+```bash
+python scripts/verify_release_manifest.py
+```
 
 ## GPU environment
 
-The observed export records Python 3.12.7, PyTorch 2.5.1+cu121, torchvision 0.20.1+cu121, CUDA runtime 12.1 and cuDNN 9.1.0. See `environment/experiment_environment.txt` for the environment snapshot and `environment/autoattack_install_source.json` for the exact AutoAttack commit. Current machine information is not proof that all historical runs used identical hardware.
+The recorded environment snapshot is in `environment/experiment_environment.txt`; the AutoAttack source commit is recorded in `environment/autoattack_install_source.json`.
+
+A representative environment setup is:
 
 ```bash
 conda env create -f environment.yml
@@ -41,18 +59,38 @@ python -m pip install -r requirements.txt
 python -m ipykernel install --user --name pruning-decision-reliability --display-name "Pruning decision reliability"
 ```
 
-A compatible NVIDIA driver and Git are needed for GPU experiments and the pinned AutoAttack installation. These installation instructions are based on the recorded environment; a fresh GPU environment has not been provisioned or end-to-end trained as part of release preparation. `requirements.txt` intentionally omits unrelated packages from the original full Conda export.
+A compatible NVIDIA driver and Git are needed for GPU experiments and the pinned AutoAttack installation. These instructions reflect the recorded environment; a clean GPU installation and complete end-to-end rerun have not been performed as part of this packaging step.
 
 ## Full experiments
 
-Use an isolated experiment working directory. Do not run training notebooks inside the immutable downloaded archive. The notebooks use original relative output paths and `DATA_ROOT="../data"` by default. Copy the notebook to the workspace root before opening it in Jupyter. See [REPRODUCTION](docs/REPRODUCTION.md) and [EXPERIMENT_MAPPING](docs/EXPERIMENT_MAPPING.md).
+Use an isolated working directory. The notebooks retain their experiment-specific relative output paths and may use `DATA_ROOT="../data"` by default. Copy the notebook into the intended working directory before opening it in Jupyter. Consult:
 
-Official data: https://www.cs.toronto.edu/~kriz/cifar.html. The split generator checks the original ordered-index hashes; it must be run against the official CIFAR training labels.
+- [Experiment mapping](docs/EXPERIMENT_MAPPING.md)
+- [Reproduction guide](docs/REPRODUCTION.md)
+- [Data dictionary](docs/DATA_DICTIONARY.md)
 
-## Data and code availability
+The split-generation script checks the expected ordered-index hashes against the official CIFAR training labels. The raw CIFAR images and labels are not included in this repository.
 
-- Dataset: pending authorized Zenodo publication; fill the actual version-specific DOI.
-- Checkpoints: separate model export, pending authorized publication.
-- Code release: v1.0.0, pending repository upload and final author review.
+### Experiment 16: ViT-Tiny
 
-The release is a prepared archive, not an assertion of publication or an assigned DOI. See `RELEASE_STATUS.md` and `CITATION.cff`. License must be approved by the authors/institution before public distribution. No license grant is made by this draft.
+`notebooks/Experiment16_ViT_Tiny_CIFAR100_Decision_Reliability.ipynb` contains the CIFAR-100 ViT-Tiny extension. Its default mode is `formal`; inspect the configuration cell before execution. The notebook documents `smoke`, `pilot` and `formal` modes, the seed policy, the separate Transformer recipe and the limits on cross-family interpretation. Smoke outputs are pipeline checks only and must not be used as manuscript evidence.
+
+## Data, checkpoints and availability
+
+- Raw CIFAR data are obtained separately from the official CIFAR distribution.
+- Research-result datasets and model checkpoints are separate from this code repository.
+- The model-export utility documents the checkpoint inventory; model weights are not included here.
+- No Zenodo DOI is assigned in this candidate package. Add a version-specific DOI only after the corresponding Zenodo record has actually been published.
+- The code license has not yet been approved by the authors/institution. `LICENSE_PENDING.md` is retained deliberately; this candidate does not grant a public software license.
+
+## Citation
+
+Please cite the associated manuscript after its bibliographic details are final. The `CITATION.cff` file identifies this software release candidate and retains the contributor names supplied in the source repository. Verify author order, affiliations and institutional permission before creating a public release.
+
+## Release status
+
+This ZIP is a **release candidate for author review**, not a published release. See `RELEASE_STATUS.md` and `RELEASE_CHECKLIST.md` before creating a GitHub Release or enabling Zenodo archiving.
+
+## Integrity files
+
+`MANIFEST.csv` and `SHA256SUMS.txt` cover all release files except the two inventory files themselves (to avoid self-referential hashes). Run `python scripts/verify_release_manifest.py` from any location; the script resolves the repository root from its own path.

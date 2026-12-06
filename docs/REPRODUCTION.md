@@ -32,6 +32,10 @@ For archived inference, copy the dataset's original `results_*` directories and 
 | 11 | Experiment15A v2 | Exp8C100 and Exp12 original dense/fixed-epoch checkpoints and results |
 | 12 | Experiment15B v2 | Exp8C100 and Exp14 dense/fixed-epoch checkpoints, initialization masks, training/evaluation JSON records |
 
+| 13 | Experiment16_ViT_Tiny | CIFAR-100, ViT-Tiny notebook and its documented separate training recipe |
+
+Experiment 16 is a descriptive Transformer extension, not a controlled comparison of BN update regimes across CNNs and ViT. Follow the notebook's own `smoke`, `pilot` and `formal` instructions; do not use smoke outputs as scientific results. Experiment 17 is not included in this release.
+
 Check the configuration cells before running. Formal and smoke flags differ by notebook; smoke results are for execution checks only and must not be used as paper evidence. Exp10/12 retain the original reused Exp8C100 function cells and historical variable naming. Do not mistake the earlier setup headings for a second requested baseline training run.
 
 The public 15B notebook keeps the original config identity and state/mask/marker checks. Its public-release compatibility branch accepts only the exact known path-normalized historical config bytes and recomputed normalized digest, then uses the historical ID to link checkpoint metadata. A newly trained Exp14 run has a new configuration ID; for that separate experiment, set the notebook's EXPECTED_EXP14_CONFIG_ID to the independently verified new run ID. Never relabel newly trained files as the historical run or change the expected ID to bypass a mismatch.
