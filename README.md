@@ -1,6 +1,6 @@
 # Prediction Preservation and Adversarial Reliability of Pruned Image Classifiers
 
-Research code and figure-reproduction materials — **release candidate v1.1.0-rc1**.
+Research code and figure-reproduction materials — **release candidate v1.1.0-rc2**.
 
 This repository accompanies the manuscript *Prediction Preservation and Adversarial Reliability of Pruned Image Classifiers: An Architecture-Dependent Empirical Study*, prepared for submission to *Machine Vision and Applications*.
 
@@ -12,11 +12,11 @@ The study evaluates global unstructured magnitude pruning on ResNet-18 and Mobil
 - `scripts/`: split-generation, result-verification and checkpoint-export utilities.
 - `figure_data/`: tabular inputs used by the manuscript figures.
 - `figures/` and `supp_figures/`: manuscript and supplementary figure PDFs.
-- `analysis/` is not required; figure regeneration is provided by `plot_final_figures.py`.
+- `reviewer_analysis/`: dense-model agreement and BN factorial contrasts, with reference CSVs.
+- `plot_final_figures.py` and `plot_exp16_supplement.py`: figure regeneration.
 - `docs/`: experiment mapping, reproduction instructions, data dictionary, schema and figure provenance.
 - `environment/`: recorded environment information and AutoAttack source reference.
 
-Experiment 17 (BN statistics recalibration) is not included. It was not completed and is not used as evidence in the manuscript.
 
 ## Quick start: CPU figure reproduction
 
@@ -25,9 +25,10 @@ From the repository root:
 ```bash
 python -m pip install -r requirements_cpu_analysis.txt
 python plot_final_figures.py
+python plot_exp16_supplement.py
 ```
 
-This regenerates six main PDF figures and two supplementary class-recall PDFs. It does not require a GPU or downloading CIFAR images. PDF bytes can vary with installed fonts and Matplotlib versions.
+This regenerates six main PDF figures and four supplementary PDFs (S11–S14). It does not require a GPU or downloading CIFAR images. PDF bytes can vary with installed fonts and Matplotlib versions.
 
 ## Independently verify archived results
 
@@ -45,6 +46,16 @@ To verify the integrity of this code release itself:
 python scripts/verify_release_manifest.py
 ```
 
+## Dense-model agreement and BN factorial contrasts
+
+Use the original CNN research-result ZIP and the formal Exp16 result ZIP (without changing their member paths):
+
+```bash
+python reviewer_analysis/analyze_review.py /path/to/cnn_results.zip /path/to/exp16_formal_results.zip ./analysis_output
+```
+
+The four output CSVs correspond to supplementary Tables S15–S16 and the BN interaction table in the manuscript. Reference CSVs are provided in `reviewer_analysis/`. The analysis uses archived predictions and seed-level metrics, without training or attacks.
+
 ## GPU environment
 
 The recorded environment snapshot is in `environment/experiment_environment.txt`; the AutoAttack source commit is recorded in `environment/autoattack_install_source.json`.
@@ -59,7 +70,7 @@ python -m pip install -r requirements.txt
 python -m ipykernel install --user --name pruning-decision-reliability --display-name "Pruning decision reliability"
 ```
 
-A compatible NVIDIA driver and Git are needed for GPU experiments and the pinned AutoAttack installation. These instructions reflect the recorded environment; a clean GPU installation and complete end-to-end rerun have not been performed as part of this packaging step.
+A compatible NVIDIA driver and Git are needed for GPU experiments and the pinned AutoAttack installation. The environment is based on the recorded experimental setup. A fresh installation and end-to-end GPU reproduction have not been independently verified.
 
 ## Full experiments
 
@@ -80,16 +91,19 @@ The split-generation script checks the expected ordered-index hashes against the
 - Raw CIFAR data are obtained separately from the official CIFAR distribution.
 - Research-result datasets and model checkpoints are separate from this code repository.
 - The model-export utility documents the checkpoint inventory; model weights are not included here.
-- No Zenodo DOI is assigned in this candidate package. Add a version-specific DOI only after the corresponding Zenodo record has actually been published.
-- The code license has not yet been approved by the authors/institution. `LICENSE_PENDING.md` is retained deliberately; this candidate does not grant a public software license.
+- Zenodo archive: pending publication.
+- Code licensing is pending rights-holder approval; see `LICENSE_PENDING.md`.
 
 ## Citation
 
-Please cite the associated manuscript after its bibliographic details are final. The `CITATION.cff` file identifies this software release candidate and retains the contributor names supplied in the source repository. Verify author order, affiliations and institutional permission before creating a public release.
+Please cite the associated manuscript after its bibliographic details are final. Software citation metadata is provided in `CITATION.cff`.
+
+## Research transparency
+AI-assisted tools were used in code development and review, debugging, statistical consistency checks and documentation. The authors conducted the model training and evaluation and are responsible for verification of the analyses and results. See the manuscript for the full disclosure.
 
 ## Release status
 
-This ZIP is a **release candidate for author review**, not a published release. See `RELEASE_STATUS.md` and `RELEASE_CHECKLIST.md` before creating a GitHub Release or enabling Zenodo archiving.
+Version 1.1.0-rc2 is a release candidate. See `RELEASE_STATUS.md` for publication status.
 
 ## Integrity files
 
