@@ -1,6 +1,6 @@
 # Prediction Preservation and Adversarial Reliability of Pruned Image Classifiers
 
-Research code and figure-reproduction materials — **release candidate v1.1.0-rc2**.
+Research code and figure-reproduction materials — **release candidate v1.1.0**.
 
 This repository accompanies the manuscript *Prediction Preservation and Adversarial Reliability of Pruned Image Classifiers: An Architecture-Dependent Empirical Study*, prepared for submission to *Machine Vision and Applications*.
 
@@ -103,7 +103,7 @@ AI-assisted tools were used in code development and review, debugging, statistic
 
 ## Release status
 
-Version 1.1.0-rc2 is a release candidate. See `RELEASE_STATUS.md` for publication status.
+Version 1.1.0 is a release candidate. See `RELEASE_STATUS.md` for publication status.
 
 ## Integrity files
 
