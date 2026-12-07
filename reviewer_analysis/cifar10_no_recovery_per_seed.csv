@@ -1,0 +1,4 @@
+seed,difference_pp,comparison
+42,-0.06999999999999318,MobileNetV2 CIFAR-10 90% no recovery minus dense
+123,-0.12000000000000455,MobileNetV2 CIFAR-10 90% no recovery minus dense
+2024,-0.21000000000000796,MobileNetV2 CIFAR-10 90% no recovery minus dense

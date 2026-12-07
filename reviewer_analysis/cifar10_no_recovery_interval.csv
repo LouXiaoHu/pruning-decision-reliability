@@ -1,0 +1,2 @@
+comparison,difference_pp_mean,difference_pp_sd,difference_pp_lo95,difference_pp_hi95
+MobileNetV2 CIFAR-10 90% no recovery minus dense,-0.13333333333333522,0.07094598884598279,-0.3095729397208753,0.042906273054204885
