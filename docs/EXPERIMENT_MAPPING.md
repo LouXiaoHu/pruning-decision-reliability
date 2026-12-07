@@ -1,6 +1,6 @@
 # Experiment mapping
 
-Original output-directory names are retained for notebook compatibility. Figure and table references follow the MVA manuscript with 44 references.
+Original output-directory names are retained for notebook compatibility. Figure and table references follow the MVA manuscript with model-dependent recovery trade-offs.
 
 | Experiment | Result directory | Evidence |
 |---|---|---|
@@ -22,3 +22,5 @@ Original output-directory names are retained for notebook compatibility. Figure 
 
 
 Experiment 16 uses a separate ViT-Tiny training recipe. It is not a matched BN-factorial comparison with the CNN experiments. The notebook documents its own seeds, validation-based dense-checkpoint selection and attack settings.
+
+Exp11 no-recovery decision summaries: Table S17. Seed-level paired and interaction intervals: Table S18 (epoch-20 interactions also in Table 6). Table 9 is an application-oriented checklist, not a new experiment.
