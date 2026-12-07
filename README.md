@@ -1,8 +1,8 @@
 # Prediction Preservation and Adversarial Reliability of Pruned Image Classifiers
 
-Research code and figure-reproduction materials — **release candidate v1.1.0**.
+Research code and figure-reproduction materials — **release candidate v1.1.0-rc3**.
 
-This repository accompanies the manuscript *Prediction Preservation and Adversarial Reliability of Pruned Image Classifiers: An Architecture-Dependent Empirical Study*, prepared for submission to *Machine Vision and Applications*.
+This repository accompanies the manuscript *Prediction Preservation and Adversarial Reliability of Pruned Image Classifiers: An Empirical Study of Model-Dependent Recovery Trade-offs*, prepared for submission to *Machine Vision and Applications*.
 
 The study evaluates global unstructured magnitude pruning on ResNet-18 and MobileNetV2 using CIFAR-10 and CIFAR-100. The controlled CIFAR-100 recovery experiments compare four batch-normalization (BN) update regimes at 90% sparsity, matched initial learning rates, fixed recovery epochs (5, 10 and 20), and seeds 42, 123 and 2024. The analysis includes clean accuracy, empirical adversarial accuracy, prediction agreement, correctness transitions and class-wise recall. A separate ViT-Tiny experiment extends the analysis to a Transformer under its documented training recipe; it is a descriptive cross-family case study, not a controlled causal comparison of architecture families.
 
@@ -103,8 +103,24 @@ AI-assisted tools were used in code development and review, debugging, statistic
 
 ## Release status
 
-Version 1.1.0 is a release candidate. See `RELEASE_STATUS.md` for publication status.
+Version 1.1.0-rc3 is a release candidate. See `RELEASE_STATUS.md` for publication status.
 
 ## Integrity files
 
 `MANIFEST.csv` and `SHA256SUMS.txt` cover all release files except the two inventory files themselves (to avoid self-referential hashes). Run `python scripts/verify_release_manifest.py` from any location; the script resolves the repository root from its own path.
+
+## Exploratory intervals and no-recovery summaries
+
+Extract the matching research dataset ZIP and run:
+
+```bash
+python reviewer_analysis/analyze_intervals.py /path/to/extracted_dataset ./interval_output
+```
+
+Reference outputs are in `reviewer_analysis/`. These are three-seed exploratory Student-t intervals, not multiplicity-adjusted confirmatory tests. See Tables 6, S17 and S18 of the manuscript. The stats-freezing factor changes both normalization mode and running-buffer updates.
+
+To verify the additional reference CSVs without modifying them:
+
+```bash
+python reviewer_analysis/verify_intervals.py /path/to/extracted_dataset reviewer_analysis
+```
